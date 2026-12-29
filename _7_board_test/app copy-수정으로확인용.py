@@ -1,3 +1,4 @@
+import os
 from datetime import timedelta
 from flask import Flask, jsonify, render_template, request
 from flask_jwt_extended import (
@@ -13,10 +14,10 @@ from werkzeug.security import check_password_hash, generate_password_hash
 app = Flask(__name__)
 
 app.config['SQLALCHEMY_DATABASE_URI'] = (
-    'mysql+pymysql://root:123456@localhost:3306/my_new_board_db'
+    os.environ["DATABASE_URL"]
 )
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-app.config['JWT_SECRET_KEY'] = 'super-secret-key-change-this'
+app.config['JWT_SECRET_KEY'] = os.environ["JWT_SECRET_KEY"]
 app.config['JWT_ACCESS_TOKEN_EXPIRES'] = timedelta(hours=2)
 
 db = SQLAlchemy(app)
@@ -166,7 +167,7 @@ def delete_post(id):
 
 # ----------------- 부산 테마여행 공공 데이터 연동 엔드포인트 -----------------
 PUBLIC_API_KEY = (
-    'ALRX9GpugtvHxcIO/iPg1vXIQKi0E6Kk1ns4imt8BLTgdvSlH/AKv+A1GcGUQgzuzqM3Uv1ZGgpG5erOTDcYRQ=='
+    os.environ["PUBLIC_API_KEY"]
 )
 PUBLIC_API_URL = (
     'http://apis.data.go.kr/6260000/RecommendedService/getRecommendedKr'

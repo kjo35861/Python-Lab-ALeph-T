@@ -1,2 +1,11 @@
 .env
 .venv/
+
+# Local credentials and generated private key material
+.env*
+!.env.example
+*.key
+*-key.pem
+*.p12
+*.pfx
+.gitleaks-report*
